@@ -78,18 +78,22 @@ blastp -query mgProteome.fasta -db zebrafish_db -out result_blast.txt
 sbatch Blast_query.sh
 ````
 12. Got the BLast result in text file.
-```Program used: BLASTP 2.16.0+
+```
+Program used: BLASTP 2.16.0+
 Query protein: DnaJ domain protein (Length = 310 aa)
 Database searched: Danio rerio (zebrafish) protein database
 53,088 sequences
 ~38.5 million amino acids
 **Top hit:** NP_997830.1 DnaJ subfamily A member 2-like
 Score: 60.1 bits
-E-value: 1e-09```
+E-value: 1e-09
+```
 
 **Commands for diamond**
+
 1. Use same file for making database and query.
 2. Search for available module 
+
 ```
 ml spider diamond
 ```
