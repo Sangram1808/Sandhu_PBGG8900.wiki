@@ -10,3 +10,9 @@ ml spider ncbiblastdb
 ```
 module load ncbiblastdb 20260203
 ```
+4. Check the default latest BLAST module by runnig this command, in which we have D as default that module we need to use.
+```
+module avail Blast
+```
+BLAST+/2.16.0-gompi-2024a  is the latest default module.
+5. 
