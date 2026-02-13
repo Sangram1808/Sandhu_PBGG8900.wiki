@@ -27,4 +27,6 @@ grep -c ">" /scratch/ss11394/Exercise_1/Fasta_1.txt.txt
 bash script.sh
 ```
 5. Result will come.
+Output for 1st File is 11.
 6. Same commands for other file.
+Output for second file is 4.
