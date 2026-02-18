@@ -1,12 +1,15 @@
 1. Make a new directory.
 ``` 
-mkdir SRA```
+mkdir SRA
+```
 2. Move the file in it.
 ```
-mv SRR7774156_2.fastq SRA```
+mv SRR7774156_2.fastq SRA
+```
 3. make sh script.
 ```
-nano FastQC_script.sh```
+nano FastQC_script.sh
+```
 ```
 #!/bin/bash
 #SBATCH --job-name=FastQC
