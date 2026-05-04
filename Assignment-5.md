@@ -125,4 +125,65 @@ ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR
 ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_1.fastq .
 ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_2.fastq .
 ```
-24. 
+24. Create a nano script named: Cherokeerose_Hi-C.script.sh
+```
+nano Cherokeerose_Hi-C.script.sh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=Hifiasm_output_with_Hi-C
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=ss11394@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Hifiasm_output_with_Hi-C.%j.out
+#SBATCH --error=Hifiasm_output_with_Hi-C.%j.err
+
+
+#Load Hifiasm module and run the command
+
+ml hifiasm/0.25.0
+hifiasm -o Hifiasm_output_with_Hi-C -t 16  --hg-size 50m --h1 subset_SRR29288224_1.fastq --h2 subset_SRR29288224_2.fastq subset_SRR29286022.fastq
+
+```
+25. Submit batch job.
+```
+sbatch Cherokeerose_Hi-C.script.sh 
+```
+26. Convert the .gfa file to a FASTA file.
+```
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta
+```
+27. Create a BBmap nano script named: BBmapHiC.script.sh.
+```
+#!/bin/bash
+#SBATCH --job-name=BBmapHiC
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=ss11394@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=BBmapHiC_%j.out
+#SBATCH --error=BBmapHiC_%j.err
+
+
+#Load BBMap and Access the assembly statistics
+
+ml BBMap/39.19-GCC-13.3.0
+stats.sh Hifiasm_output_with_Hi-C.hic.p_ctg.fasta > Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
+
+```
+28. Submit the batch job.
+```
+sbatch BBmapHiC.script.sh
+
+```
+29. Look into this file: Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
+```
+less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
+```
+<img width="821" height="563" alt="image" src="https://github.com/user-attachments/assets/b0ea8dfe-b7d4-49e9-95ec-49b0181cc368" />
