@@ -99,4 +99,4 @@ scp ss11394@teach.gacrc.uga.edu:/scratch/ss11394/Rose_genome_assembly/Analysis/0
 scp ss11394@teach.gacrc.uga.edu:/scratch/ss11394/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/merged_nodups.txt .
 
 ```
-15. 
+15. Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local .hic file
