@@ -49,7 +49,8 @@ cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
 cd Analysis/01_Hifiasm/
 ```
 12. Soft link the dataset into your working directory
-```ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
+``` 
+n -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
 ```
 13. Create a nano script named: Cherokeerose_without_Hi-C.script.sh
 ```
