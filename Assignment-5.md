@@ -110,3 +110,19 @@ sbatch BBmap.script.sh
 
 ```
 19. Look into this file: Hifiasm_output.bp.p_ctg.stats.txt
+<img width="937" height="560" alt="image" src="https://github.com/user-attachments/assets/7983606c-ae84-4447-84b8-7dc7db6bf0e7" />
+
+20. Repeat the above steps with Hi-C files being used in for Hifiasm assembly.
+21. Make new directory of name 02_Hifiasm in analysis directory.
+```
+mkdir 02_Hifiasm
+```
+22. Also make new result directory as well.
+23. Soft link the dataset into 02_Hifiasm directory.
+```
+cd 03_Hifiasm
+ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
+ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_1.fastq .
+ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_2.fastq .
+```
+24. 
